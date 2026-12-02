@@ -149,9 +149,6 @@
     <None Include=".gitignore" />
     <None Include="README.md" />
   </ItemGroup>
-  <ItemGroup>
-    <Image Include="..\..\output.png" />
-  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
     <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.targets" />

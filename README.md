@@ -1,5 +1,3 @@
-# BEMBO, Natalie Marielle G.
-# LBYARCH S30G
 # SAXPY (A*X + Y) Kernel
 
 ## Project Overview

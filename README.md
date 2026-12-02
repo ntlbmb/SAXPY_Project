@@ -1,5 +1,3 @@
-# SAXPY (A*X + Y) Kernel
-
 ## Project Overview
 A performance and correctness comparison of the single-precision **SAXPY** kernel ($Z[i] = A \times X[i] + Y[i]$) 
 written in C and x86-64 assembly:

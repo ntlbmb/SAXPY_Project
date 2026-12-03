@@ -11,10 +11,10 @@
 
 #define NUM_RUNS 30
 
-// External x86-64 assembly kernel
+// External x86-64 assembly kernel !!
 extern void saxpy_asm(int n, float A, const float* X, const float* Y, float* Z);
 
-// C SAXPY kernel: Z[i] = A * X[i] + Y[i]
+// C SAXPY kernel: Z[i] = A * X[i] + Y[i] !!
 void saxpy_c(int n, float A, const float* X, const float* Y, float* Z) {
     for (int i = 0; i < n; i++) {
         Z[i] = A * X[i] + Y[i];
@@ -47,6 +47,7 @@ void run_example_sanity_check(void) {
     print_first_ten("x86-64", Z_asm, n);
 }
 
+// !!
 void benchmark_size(int exponent) {
     int n = 1 << exponent;
     size_t bytes = (size_t)n * sizeof(float);
@@ -76,10 +77,11 @@ void benchmark_size(int exponent) {
         Y[i] = ((float)rand() / (float)RAND_MAX) * 100.0f;
     }
 
+    // !!
     LARGE_INTEGER freq, start, end;
     QueryPerformanceFrequency(&freq);
 
-    // Benchmark C Kernel (30 runs, kernel only) 
+    // Benchmark C Kernel (30 runs, kernel only) !!
     double total_ms_c = 0.0;
     for (int r = 0; r < NUM_RUNS; r++) {
         QueryPerformanceCounter(&start);
@@ -89,7 +91,7 @@ void benchmark_size(int exponent) {
     }
     double avg_ms_c = total_ms_c / NUM_RUNS;
 
-    // Benchmark x86-64 Assembly Kernel (30 runs, kernel only) 
+    // Benchmark x86-64 Assembly Kernel (30 runs, kernel only) !!
     double total_ms_asm = 0.0;
     for (int r = 0; r < NUM_RUNS; r++) {
         QueryPerformanceCounter(&start);
@@ -99,7 +101,7 @@ void benchmark_size(int exponent) {
     }
     double avg_ms_asm = total_ms_asm / NUM_RUNS;
 
-    // Correctness Check (C as sanity check answer key)
+    // Correctness Check (C as sanity check answer key) !!
     int error_count = 0;
     for (int i = 0; i < n; i++) {
         if (fabsf(Z_c[i] - Z_asm[i]) > 1e-5f) {
@@ -123,6 +125,7 @@ void benchmark_size(int exponent) {
         printf("Correctness Check: FAILED! %d mismatches found.\n\n", error_count);
     }
 
+    //!!
     free(X);
     free(Y);
     free(Z_c);
@@ -135,7 +138,7 @@ int main(void) {
     run_example_sanity_check();
 
     // Change 30 to 28 or 29 if your machine has <= 16 GB RAM
-    int exponents[] = { 20, 24, 29 };
+    int exponents[] = { 20, 24, 28 };
     int count = sizeof(exponents) / sizeof(exponents[0]);
 
     for (int i = 0; i < count; i++) {

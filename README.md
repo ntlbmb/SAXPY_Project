@@ -20,6 +20,9 @@ SAXPY_Project.exe
 
 *Alternatively, open `SAXPY_Project.sln` in Visual Studio (`x64` configuration) and press **Ctrl + F5** to run.*
 
+## Video Demo 
+https://youtu.be/l1n8Vp-O7kU
+
 ---
 
 ## 1. Execution Time (30 run, kernel only)
